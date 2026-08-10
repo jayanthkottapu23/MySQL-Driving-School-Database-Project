@@ -17,8 +17,6 @@ This project manages a Driving School database using MySQL to store and organize
 * MySQL
 * MySQL Workbench
 
-For your **Driving School MySQL project**, you can structure that section like this:
-
 ### 📊 SQL Questions & Operations Performed
 
 * **Data Retrieval & Filtering** – Retrieved and filtered student, instructor, and slot information.
