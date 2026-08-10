@@ -1,0 +1,73 @@
+-- --TO VIEW THE RECORDS-- -- 
+SELECT * FROM INSTRUCTOR;
+SELECT * FROM INSTRUCTOR_SLOTS;
+SELECT * FROM STUDENTS;
+
+-- -- TO VIEW STUDENT'S NAME WHOSE PAYMENT STATUS IS PENDING -- --
+SELECT name FROM students WHERE payment_status= 'pending';
+
+-- -- TO VIEW THE CAR'S NAME AND IT'S TRASNMISSION -- --
+SELECT car_name, car_transmission FROM instructor;
+
+-- -- TO VIEW STUDENT'S NAME WHOSE INSTRUCTOR IS SANJAY -- --
+SELECT name FROM students WHERE instructor_name= 'Sanjay';
+
+-- -- TO VIEW DISTINCT TRANSMISSION -- --
+SELECT DISTINCT(car_transmission) FROM instructor;
+
+-- -- TO VIEW FEMALE STUDENT'S NAME WHOSE TIMESLOT IS 10:00 AM - 01:00 PM -- --
+SELECT name FROM students WHERE gender = 'F' AND time_slot= '10:00 AM - 01:00 PM';
+
+-- -- TO VIEW STUDENT'S NAME WHOSE PAYMENT STATUS IS PAID OR GENDER IS MALE -- --
+SELECT name FROM students WHERE payment_status = 'Paid' OR gender = 'M';
+
+-- -- TO VIEW STUDENT'S NAME STARTING WITH 'R' -- --
+SELECT name FROM students WHERE name LIKE 'r%';
+
+-- -- TO VIEW STUDENT'S NAME WHOSE CHOSE MANUAL TRANSMISSION IN DESCENDING ORDER -- --
+SELECT name FROM students WHERE transmission= 'Manual' ORDER BY name DESC;
+
+-- -- TO VIEW THE COUNT OF MALE STUDENTS -- --
+SELECT count(gender) FROM students WHERE gender = 'M';
+
+-- TO VIEW LIMITED RECORDS OF STUDENT'S NAME WHOSE PAYMENT STATUS IS PAID -- --
+SELECT name FROM students where payment_status = 'Paid' ORDER BY NAME DESC LIMIT 5;
+
+-- -- UPDATING ABHI'S PAYMENT STATUS FROM PENDING TO PAID -- --
+SET SQL_SAFE_UPDATES=0;
+UPDATE students SET payment_status = 'Paid' WHERE name ='Abhi';
+
+-- -- RENAMING COLUMN NAME FROM ID TO S_ID -- --
+ALTER TABLE students CHANGE ID S_ID INT; 
+
+-- JOINS: INNER, LEFT, RIGHT --
+-- -- 			INNER JOIN		 -- --
+SELECT DISTINCT (s.instructor_name), i.car_name, i.car_transmission
+FROM students s INNER JOIN instructor i ON
+s.instructor_name=i.name;
+-- -- 			LEFT JOIN		 -- --
+SELECT DISTINCT(ins.instructor_name), s.transmission
+FROM instructor_slots ins LEFT JOIN students s ON
+ins.instructor_name=s.instructor_name;
+-- --			RIGHT JOIN		-- --
+SELECT i.name, i.car_name, i.car_transmission, ins.available_time_slots
+FROM instructor i RIGHT JOIN instructor_slots ins ON
+i.name=ins.instructor_name;
+
+-- -- CREATING A SUBQUERY USING IN CLAUSE -- --
+SELECT s_id,name FROM students WHERE payment_status IN ( SELECT payment_status from students where payment_status='Paid') ORDER BY s_id;
+
+-- -- CREATING A VIEW TO TRACK PENDING PAYMENT STATUS -- --
+CREATE VIEW payment_tracker AS
+SELECT name, phone_no, instructor_name, payment_status
+FROM students WHERE payment_status= 'pending';
+
+SELECT * FROM payment_tracker;
+
+-- -- CREATING STORED PROCEDURES -- --
+DELIMITER $$
+CREATE PROCEDURE Students_Info()
+BEGIN
+SELECT s_id, name, time_slot, instructor_name, transmission FROM students;
+END $$
+DELIMITER ;
