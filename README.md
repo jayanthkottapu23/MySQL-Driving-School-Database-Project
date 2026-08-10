@@ -21,16 +21,12 @@ For your **Driving School MySQL project**, you can structure that section like t
 
 ### 📊 SQL Questions & Operations Performed
 
-* Retrieve student and instructor information
-* Filter students based on payment status
-* Identify students assigned to specific instructors
-* Retrieve students based on selected time slots
-* Identify students learning specific car transmissions
-* Count students based on different categories
-* Sort and filter student records using SQL
-* Retrieve instructor and vehicle information
-* Analyze available and assigned driving slots
-* Perform various data retrieval and filtering operations
+* **Data Retrieval & Filtering** – Retrieved and filtered student, instructor, and slot information.
+* **Data Aggregation & Analysis** – Performed counts and grouped analysis based on gender, payment status, transmission, instructors, and time slots.
+* **Multi-Table Analysis** – Queried and combined data across Students, Instructors, and Instructor Slots tables.
+* **Sorting & Categorization** – Organized records based on different attributes and categories.
+* **SQL-Based Insights** – Used SQL queries to analyze student enrollment, instructor assignments, vehicle transmission, and slot availability.
+
 
 ### 🧠 SQL Concepts Demonstrated
 
