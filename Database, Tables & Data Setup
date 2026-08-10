@@ -1,0 +1,51 @@
+CREATE DATABASE DRIVEGURU_ACADEMY;
+USE DRIVEGURU_ACADEMY;
+
+CREATE TABLE INSTRUCTOR(
+NAME VARCHAR(20) PRIMARY KEY,
+MOBILE_NO VARCHAR(10) NOT NULL,
+CAR_NAME VARCHAR(30),
+CAR_TRANSMISSION VARCHAR(20));
+
+CREATE TABLE INSTRUCTOR_SLOTS(
+INSTRUCTOR_NAME VARCHAR(20),
+AVAILABLE_TIME_SLOTS VARCHAR(50) NOT NULL,
+FOREIGN KEY(INSTRUCTOR_NAME) REFERENCES INSTRUCTOR(NAME));
+
+CREATE TABLE STUDENTS(
+ID INT AUTO_INCREMENT PRIMARY KEY,
+NAME VARCHAR(20) NOT NULL,
+GENDER VARCHAR(1),
+PHONE_NO VARCHAR(10) NOT NULL,
+PAYMENT_STATUS VARCHAR(10) CHECK(PAYMENT_STATUS IN ('Paid','Pending')),
+TIME_SLOT VARCHAR(50),
+TRANSMISSION VARCHAR(20),
+INSTRUCTOR_NAME VARCHAR(20),
+FOREIGN KEY (INSTRUCTOR_NAME) REFERENCES INSTRUCTOR(NAME));
+
+INSERT INTO INSTRUCTOR VALUES
+('Rohan', '8223761268', 'Hyundai Creta', 'Automatic'),
+('Sanjay', '7360987362', 'Kia Sonet', 'Manual');
+
+INSERT INTO INSTRUCTOR_SLOTS values
+('Rohan', '06:00 AM - 09:00 AM'),
+('Rohan', '10:00 AM - 01:00 PM'),
+('Rohan', '05:00 PM - 08:00 PM'),
+('Sanjay', '06:00 AM - 09:00 AM'),
+('Sanjay', '10:00 AM - 01:00 PM'),
+('Sanjay', '05:00 PM - 08:00 PM');
+
+INSERT INTO STUDENTS (NAME, GENDER, PHONE_NO, PAYMENT_STATUS, TIME_SLOT, TRANSMISSION, INSTRUCTOR_NAME) values
+('Neha', 'F', '7162356255', 'Paid', '10:00 AM - 01:00 PM', 'Automatic', 'Rohan'),
+('Vijay', 'M', '9877870321', 'Paid', '06:00 AM - 09:00 AM', 'Manual', 'Sanjay'),
+('Abhi', 'M', '8755652626', 'Pending', '05:00 PM - 08:00 PM', 'Automatic', 'Rohan'),
+('Ritu', 'F', '8722323456', 'Paid', '05:00 PM - 08:00 PM', 'Manual', 'Sanjay'),
+('Sampath', 'M', '8645653234', 'Paid', '06:00 AM - 09:00 AM', 'Manual', 'Sanjay'),
+('Varsha', 'F', '9762876208', 'Pending', '05:00 PM - 08:00 PM', 'Manual', 'Sanjay'),
+('Navya', 'F', '8751233987', 'Paid', '10:00 AM - 01:00 PM', 'Automatic', 'Rohan'),
+('Nishitha', 'F', '8100098983', 'Pending', '06:00 AM - 09:00 AM', 'Manual', 'Sanjay'),
+('Akash', 'M', '7676543200', 'Paid', '10:00 AM - 01:00 PM', 'Manual', 'Sanjay'),
+('Simran', 'F', '9989787632', 'Paid', '05:00 PM - 08:00 PM', 'Automatic', 'Rohan'),
+('Roshan', 'M', '8722003456', 'Paid', '05:00 PM - 08:00 PM', 'Manual', 'Sanjay'),
+('Karan', 'M', '8645600234', 'Pending', '06:00 AM - 09:00 AM', 'Automatic', 'Rohan'),
+('Charan', 'M', '7676543290', 'Paid', '10:00 AM - 01:00 PM', 'Automatic', 'Rohan');
